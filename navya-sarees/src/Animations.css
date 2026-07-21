@@ -1,0 +1,432 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   N A V Y A   3 D   A N I M A T I O N S
+   Crazy, immersive, rich animations for a luxury Indian brand experience
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. CRAZY 3D TILT & PARALLAX ─── */
+@keyframes float3d {
+  0%, 100% { transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px); }
+  25% { transform: perspective(800px) rotateX(1deg) rotateY(2deg) translateY(-8px); }
+  50% { transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px); }
+  75% { transform: perspective(800px) rotateX(-1deg) rotateY(-2deg) translateY(-4px); }
+}
+
+@keyframes float3dSlow {
+  0%, 100% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px); }
+  33% { transform: perspective(1000px) rotateX(0.5deg) rotateY(1deg) translateY(-5px); }
+  66% { transform: perspective(1000px) rotateX(-0.5deg) rotateY(-1deg) translateY(-3px); }
+}
+
+@keyframes tiltGlow {
+  0%, 100% { transform: perspective(800px) rotateX(0deg) rotateY(0deg); box-shadow: 0 5px 20px rgba(201,169,108,0.1); }
+  25% { transform: perspective(800px) rotateX(2deg) rotateY(4deg); box-shadow: -10px 8px 30px rgba(201,169,108,0.3); }
+  75% { transform: perspective(800px) rotateX(-2deg) rotateY(-4deg); box-shadow: 10px 8px 30px rgba(201,169,108,0.3); }
+}
+
+/* ─── 2. GOLDEN ORNAMENTAL PARTICLES ─── */
+.ornament-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.15;
+  animation: floatParticle var(--duration, 20s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes floatParticle {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.1; }
+  25% { transform: translateY(-30px) rotate(90deg) scale(1.1); opacity: 0.2; }
+  50% { transform: translateY(-60px) rotate(180deg) scale(1); opacity: 0.15; }
+  75% { transform: translateY(-30px) rotate(270deg) scale(0.9); opacity: 0.2; }
+}
+
+/* ─── 3. PULSE RING EFFECT ─── */
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(201, 169, 108, 0.6); }
+  50% { box-shadow: 0 0 0 15px rgba(201, 169, 108, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 169, 108, 0); }
+}
+
+@keyframes pulseRingSaffron {
+  0% { box-shadow: 0 0 0 0 rgba(255, 153, 51, 0.6); }
+  50% { box-shadow: 0 0 0 20px rgba(255, 153, 51, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 153, 51, 0); }
+}
+
+/* ─── 4. GOLDEN RAIN / FALLING ORNAMENTS ─── */
+@keyframes goldenRain {
+  0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.1; }
+  100% { transform: translateY(110vh) rotate(360deg) scale(1); opacity: 0; }
+}
+
+/* ─── 5. 3D CARD HOVER (applied via JS) ─── */
+.tilt-3d {
+  transition: transform 0.4s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-3d:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(20px);
+}
+
+/* ─── 6. SHIMMER TEXT ─── */
+@keyframes shimmerText {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(90deg, 
+    var(--gold-dark) 0%, 
+    var(--gold) 25%, 
+    var(--gold-light) 50%, 
+    var(--gold) 75%, 
+    var(--gold-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 3s ease-in-out infinite;
+}
+
+/* ─── 7. SAFFRON WAVE ─── */
+@keyframes saffronWave {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.bg-wave {
+  background: linear-gradient(270deg, var(--gold-light), var(--saffron), var(--gold), var(--saffron), var(--gold-light));
+  background-size: 400% 400%;
+  animation: saffronWave 6s ease infinite;
+}
+
+/* ─── 8. ENTRANCE STAGGER ─── */
+.stagger-item {
+  opacity: 0;
+  animation: scaleIn 0.5s ease forwards;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ─── 9. GLOW PULSE ORNAMENTAL ─── */
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(201,169,108,0.3)) brightness(1); }
+  50% { filter: drop-shadow(0 0 25px rgba(255,153,51,0.6)) brightness(1.15); }
+}
+
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* ─── 10. FLOATING BADGES / LABELS ─── */
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes badgeFloatPulse {
+  0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 4px 15px rgba(201,169,108,0.3); }
+  50% { transform: translateY(-6px) scale(1.05); box-shadow: 0 8px 30px rgba(201,169,108,0.5); }
+}
+
+.badge-float {
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+.badge-float-pulse {
+  animation: badgeFloatPulse 3s ease-in-out infinite;
+}
+
+/* ─── 11. 3D ROTATE ─── */
+@keyframes rotate3d {
+  0% { transform: perspective(500px) rotateY(0deg); }
+  100% { transform: perspective(500px) rotateY(360deg); }
+}
+
+@keyframes rotateSlow3d {
+  0% { transform: perspective(800px) rotateY(0deg) rotateX(2deg); }
+  25% { transform: perspective(800px) rotateY(90deg) rotateX(-2deg); }
+  50% { transform: perspective(800px) rotateY(180deg) rotateX(2deg); }
+  75% { transform: perspective(800px) rotateY(270deg) rotateX(-2deg); }
+  100% { transform: perspective(800px) rotateY(360deg) rotateX(2deg); }
+}
+
+/* ─── 12. ORNAMENT DIVIDERS ─── */
+.divider-ornamental {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.divider-ornamental::before,
+.divider-ornamental::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-ornamental span {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold-light);
+  animation: shimmerText 3s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── 13. MOUSE FOLLOW GLOW ─── */
+.mouse-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.mouse-glow::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, 50%);
+  left: var(--mouse-x, 50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(201,169,108,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+
+.mouse-glow:hover::before {
+  opacity: 1;
+}
+
+/* ─── 14. 360° Product View ─── */
+@keyframes spin360 {
+  from { transform: perspective(600px) rotateY(0deg); }
+  to { transform: perspective(600px) rotateY(360deg); }
+}
+
+.spin-3d:hover {
+  animation: spin360 3s linear infinite;
+}
+
+/* ─── 15. GOLDEN SPARKLE ─── */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.sparkle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--gold-light);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* ─── 16. CRAZY CARD ENTRANCE ─── */
+@keyframes cardEntrance {
+  0% { opacity: 0; transform: perspective(1000px) rotateX(30deg) rotateY(-10deg) translateZ(-100px) translateY(50px); }
+  100% { opacity: 1; transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0) translateY(0); }
+}
+
+.card-entrance {
+  animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+/* ─── 17. GOLDEN RAIN BACKGROUND (use on any section) ─── */
+.golden-rain-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.golden-drop {
+  position: absolute;
+  top: -20px;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold-light), transparent);
+  animation: goldenRain var(--duration, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0.5;
+}
+
+/* ─── 18. LENS FLARE / LIGHT RAYS ─── */
+@keyframes lightRays {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.03; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.08; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.03; }
+}
+
+.light-rays {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at 30% 40%, transparent 30%, rgba(255,153,51,0.05) 50%, transparent 70%);
+  animation: lightRays 20s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── 19. TEXT REVEAL ─── */
+@keyframes textReveal {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+.text-reveal {
+  animation: textReveal 0.8s ease forwards;
+  white-space: nowrap;
+}
+
+/* ─── 20. 3D HERO BACKGROUND ─── */
+.hero-3d-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: float3dSlow 12s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* ─── 21. COUNTER ANIMATION ─── */
+.stat-number-animated {
+  display: inline-block;
+  animation: countPop 0.4s ease forwards;
+}
+
+@keyframes countPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── 22. SMOOTH SCROLL INDICATOR ─── */
+@keyframes scrollIndicator {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+/* ─── 23. CONFETTI ORNAMENTS ─── */
+@keyframes confettiFall {
+  0% { transform: translateY(-100vh) rotate(0deg) scale(0.8); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(100vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+/* ─── 24. GOLDEN SPIRAL ─── */
+@keyframes spiralSpin {
+  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+
+/* ─── 25. APPLY ANIMATIONS TO COMMON SECTIONS ─── */
+
+/* Product cards - 3D tilt on hover */
+.product-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s;
+  will-change: transform;
+}
+
+/* Category cards */
+.cat-item, .category-card, .trending-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.3s;
+}
+
+/* Floating effect for images on hover */
+.section-header:hover .section-tag {
+  animation: badgeFloatPulse 2s ease-in-out infinite;
+}
+
+/* Button 3D effect */
+.btn-primary, .btn-secondary, .btn-add-cart, .btn-add-to-cart, .btn-buy-now {
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+/* Cart drawer slide with bounce */
+.cart-drawer.active {
+  transform: translateX(0);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Card entrance sequence */
+.product-grid > *:nth-child(1),
+.cat-grid > *:nth-child(1),
+.trending-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.product-grid > *:nth-child(2),
+.cat-grid > *:nth-child(2),
+.trending-grid > *:nth-child(2) { animation-delay: 0.1s; }
+.product-grid > *:nth-child(3),
+.cat-grid > *:nth-child(3),
+.trending-grid > *:nth-child(3) { animation-delay: 0.15s; }
+.product-grid > *:nth-child(4),
+.cat-grid > *:nth-child(4),
+.trending-grid > *:nth-child(4) { animation-delay: 0.2s; }
+.product-grid > *:nth-child(5),
+.cat-grid > *:nth-child(5),
+.trending-grid > *:nth-child(5) { animation-delay: 0.25s; }
+.product-grid > *:nth-child(6),
+.cat-grid > *:nth-child(6),
+.trending-grid > *:nth-child(6) { animation-delay: 0.3s; }
+.product-grid > *:nth-child(7) { animation-delay: 0.35s; }
+.product-grid > *:nth-child(8) { animation-delay: 0.4s; }
+.product-grid > *:nth-child(9) { animation-delay: 0.45s; }
+.product-grid > *:nth-child(10) { animation-delay: 0.5s; }
+
+/* Star rating entrance */
+.product-rating .star {
+  opacity: 0;
+  animation: scaleIn 0.3s ease forwards;
+}
+
+.product-rating .star:nth-child(1) { animation-delay: 0.1s; }
+.product-rating .star:nth-child(2) { animation-delay: 0.15s; }
+.product-rating .star:nth-child(3) { animation-delay: 0.2s; }
+.product-rating .star:nth-child(4) { animation-delay: 0.25s; }
+.product-rating .star:nth-child(5) { animation-delay: 0.3s; }
+
+/* 3D hover for main PDP image */
+.main-image {
+  transition: transform 0.5s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+  transform-style: preserve-3d;
+}
+
+.main-image:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(2deg) scale(1.02);
+}
+
+/* Section title entrance */
+.section-title {
+  overflow: hidden;
+}
+
+/* Ensure smooth animations everywhere */
+*, *::before, *::after {
+  backface-visibility: hidden;
+}

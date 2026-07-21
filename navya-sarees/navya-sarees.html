@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navya Sarees — Handwoven Stories, Draped Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ivory:#FBF1E2;
+  --ivory-deep:#F1E2C8;
+  --paper:#FFFDF8;
+  --ink:#2B0A12;
+  --ink-soft:#6b4450;
+  --rani:#C81E5C;
+  --rani-deep:#9C1348;
+  --teal:#0B6E63;
+  --teal-deep:#084F47;
+  --gold:#C89B3C;
+  --gold-light:#E8C976;
+  --aubergine:#4A1942;
+  --aubergine-deep:#2E0F2A;
+  --line: rgba(43,10,18,0.12);
+  --shadow: 0 20px 40px -20px rgba(43,10,18,0.35);
+  --radius: 2px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--ivory);
+  color:var(--ink);
+  font-weight:300;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.font-display{
+  font-family:'Marcellus', serif;
+  font-weight:400;
+  letter-spacing:0.01em;
+}
+a{color:inherit; text-decoration:none;}
+button{font-family:'Poppins',sans-serif; cursor:pointer; border:none; background:none;}
+img,svg{display:block; max-width:100%;}
+ul{list-style:none;}
+.eyebrow{
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; color:var(--rani);
+}
+.wrap{max-width:1280px; margin:0 auto; padding:0 32px;}
+@media(max-width:640px){.wrap{padding:0 18px;}}
+
+/* Temple-arch divider */
+.arch-divider{width:100%; height:18px; display:block;}
+
+/* ============ HEADER (overlays hero, solidifies on scroll) ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:60; background:transparent;
+  border-bottom:1px solid transparent; transition:background .35s ease, border-color .35s ease, backdrop-filter .35s ease, box-shadow .35s ease;
+}
+header.scrolled{
+  background:rgba(251,241,226,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  box-shadow:0 6px 20px -14px rgba(43,10,18,0.4);
+}
+.header-row{
+  display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1280px; margin:0 auto;
+}
+.logo{font-family:'Marcellus',serif; font-size:28px; letter-spacing:0.03em; color:#fff; position:relative; transition:color .35s ease;}
+header.scrolled .logo{color:var(--ink);}
+.logo em{font-style:normal; color:var(--gold-light); transition:color .35s ease;}
+header.scrolled .logo em{color:var(--rani);}
+.logo small{display:block; font-family:'Poppins'; font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.75); font-weight:500; margin-top:-2px; transition:color .35s ease;}
+header.scrolled .logo small{color:var(--ink-soft);}
+nav.main-nav{display:flex; gap:34px;}
+nav.main-nav a{font-size:13.5px; letter-spacing:0.03em; font-weight:500; position:relative; padding:4px 0; transition:color .2s; color:#fff;}
+header.scrolled nav.main-nav a{color:var(--ink);}
+nav.main-nav a:after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold-light);transition:width .25s;}
+header.scrolled nav.main-nav a:after{background:var(--rani);}
+nav.main-nav a:hover{color:var(--gold-light);}
+header.scrolled nav.main-nav a:hover{color:var(--rani);}
+nav.main-nav a:hover:after{width:100%;}
+.head-actions{display:flex; align-items:center; gap:20px;}
+.icon-btn{position:relative; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background .2s;}
+.icon-btn:hover{background:rgba(255,255,255,0.15);}
+header.scrolled .icon-btn:hover{background:var(--ivory-deep);}
+.icon-btn svg{width:19px; height:19px; stroke:#fff; fill:none; stroke-width:1.6; transition:stroke .35s ease;}
+header.scrolled .icon-btn svg{stroke:var(--ink);}
+.badge-count{
+  position:absolute; top:-2px; right:-2px; background:var(--rani); color:#fff; font-size:10px; font-weight:700;
+  width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+}
+.burger{display:none;}
+@media(max-width:900px){
+  nav.main-nav{display:none;}
+  .burger{display:flex;}
+}
+
+/* Search overlay */
+.search-overlay{
+  position:fixed; inset:0; background:rgba(43,10,18,0.55); z-index:100; display:none; align-items:flex-start; justify-content:center; padding-top:14vh;
+}
+.search-overlay.open{display:flex;}
+.search-box{background:var(--paper); width:min(600px,90vw); border-radius:var(--radius); padding:6px; box-shadow:var(--shadow); border:1px solid var(--gold);}
+.search-box input{
+  width:100%; padding:16px 20px; font-size:16px; border:none; outline:none; background:transparent; font-family:'Poppins'; color:var(--ink);
+}
+.search-hint{padding:10px 20px 16px; font-size:12px; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:8px;}
+.search-hint span{background:var(--ivory-deep); padding:4px 10px; border-radius:20px; cursor:pointer; transition:background .2s;}
+.search-hint span:hover{background:var(--gold-light);}
+
+/* ============ HERO SLIDER (full-bleed, header overlays it) ============ */
+.hero-slider{position:relative; height:100vh; min-height:600px; max-height:880px; overflow:hidden; background:var(--aubergine-deep);}
+.slide{
+  position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity 1s ease; display:flex; align-items:center;
+}
+.slide.active{opacity:1; visibility:visible; z-index:2;}
+.slide-bg{position:absolute; inset:0; z-index:0;}
+.slide-bg svg{width:100%; height:100%; transform:scale(1.05);}
+.slide.active .slide-bg svg{animation:kenburns 8s ease-out both;}
+@keyframes kenburns{from{transform:scale(1.12);} to{transform:scale(1.05);}}
+.slide-scrim{position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,5,10,0.62) 0%, rgba(20,5,10,0.28) 48%, rgba(20,5,10,0.05) 75%); z-index:1;}
+.slide-content{position:relative; z-index:2; color:#fff; max-width:640px; padding:0 32px; margin:0 auto; width:100%;}
+.slide-content .eyebrow{color:var(--gold-light);}
+.slide-content h1{font-size:clamp(38px,5vw,64px); line-height:1.06; margin:14px 0 16px; color:#fff;}
+.slide-content h1 em{font-style:normal; color:var(--gold-light);}
+.slide-content p{font-size:15.5px; color:rgba(255,255,255,0.85); max-width:440px; margin-bottom:24px; font-weight:300;}
+.coupon-chip{
+  display:inline-flex; align-items:center; gap:12px; border:1px dashed var(--gold-light); border-radius:30px;
+  padding:9px 8px 9px 18px; margin-bottom:26px; font-size:12.5px; letter-spacing:0.05em; background:rgba(255,255,255,0.08);
+}
+.coupon-chip strong{font-family:'Marcellus'; color:var(--gold-light); font-weight:400; letter-spacing:0.08em;}
+.coupon-chip button{background:var(--gold); color:var(--ink); padding:6px 14px; border-radius:20px; font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; transition:background .2s;}
+.coupon-chip button:hover{background:var(--gold-light);}
+.btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+.btn{
+  padding:15px 30px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
+  display:inline-flex; align-items:center; gap:8px; transition:all .25s; border-radius:var(--radius);
+}
+.btn-primary{background:var(--rani); color:#fff;}
+.btn-primary:hover{background:var(--rani-deep); transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(200,30,92,0.5);}
+.btn-outline{border:1px solid var(--ink); color:var(--ink);}
+.btn-outline:hover{background:var(--ink); color:var(--ivory);}
+.slide .btn-outline{border-color:#fff; color:#fff;}
+.slide .btn-outline:hover{background:#fff; color:var(--ink);}
+.btn-gold{background:var(--gold); color:var(--ink);}
+.btn-gold:hover{background:var(--gold-light);}
+.hero-stats{display:flex; gap:34px; margin-top:34px;}
+.hero-stats div{border-left:1px solid rgba(255,255,255,0.3); padding-left:14px;}
+.hero-stats strong{display:block; font-family:'Marcellus'; font-size:22px; color:#fff;}
+.hero-stats span{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.7);}
+
+.slider-nav{position:absolute; bottom:30px; left:0; right:0; z-index:3; display:flex; align-items:center; justify-content:center; gap:14px;}
+.slider-dots{display:flex; gap:9px;}
+.slider-dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.45); transition:all .25s; cursor:pointer;}
+.slider-dot.active{background:var(--gold-light); width:26px; border-radius:5px;}
+.slider-arrow{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center;
+  transition:background .2s;
+}
+.slider-arrow:hover{background:rgba(255,255,255,0.3);}
+.slider-arrow svg{width:18px; height:18px; stroke:#fff; fill:none; stroke-width:2;}
+.slider-arrow.prev{left:24px;}
+.slider-arrow.next{right:24px;}
+@media(max-width:640px){.slider-arrow{display:none;} .hero-slider{height:88vh;}}
+
+/* Pallu unfurl load animation */
+.fold{transform-origin:top center; animation:unfurl 1.4s cubic-bezier(.2,.9,.25,1) both;}
+.fold:nth-child(1){animation-delay:.05s;}
+.fold:nth-child(2){animation-delay:.18s;}
+.fold:nth-child(3){animation-delay:.30s;}
+.fold:nth-child(4){animation-delay:.42s;}
+.fold:nth-child(5){animation-delay:.54s;}
+@keyframes unfurl{
+  0%{transform:scaleY(0.05) rotate(-4deg); opacity:0;}
+  60%{opacity:1;}
+  100%{transform:scaleY(1) rotate(0deg); opacity:1;}
+}
+@media(prefers-reduced-motion:reduce){.fold{animation:none; opacity:1;}}
+
+/* ============ CATEGORY RAIL ============ */
+.cat-section{padding:52px 0 20px; scroll-margin-top:88px;}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:10px;}
+.section-head h2{font-size:32px;}
+.section-head p{color:var(--ink-soft); font-size:13.5px; max-width:420px;}
+.cat-rail{display:flex; gap:26px; overflow-x:auto; padding-bottom:14px; scrollbar-width:none;}
+.cat-rail::-webkit-scrollbar{display:none;}
+.cat-item{flex:0 0 auto; text-align:center; cursor:pointer; width:110px;}
+.cat-circle{
+  width:100px; height:100px; border-radius:50%; margin:0 auto 12px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); position:relative; transition:transform .3s, border-color .3s;
+  background:var(--paper);
+}
+.cat-item:hover .cat-circle{transform:translateY(-4px); border-color:var(--gold);}
+.cat-circle svg{width:100%; height:100%; border-radius:50%;}
+.cat-item span{font-size:12.5px; font-weight:500; letter-spacing:0.02em;}
+
+/* ============ PRODUCT RAIL (New Arrivals / Best Sellers) ============ */
+.rail-section{padding:52px 0 20px; scroll-margin-top:88px;}
+.rail-wrap{position:relative;}
+.product-rail{display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 4px 16px; scrollbar-width:none;}
+.product-rail::-webkit-scrollbar{display:none;}
+.product-rail .card{flex:0 0 235px; scroll-snap-align:start;}
+.rail-arrow{
+  position:absolute; top:38%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%;
+  background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; z-index:3;
+}
+.rail-arrow svg{width:16px; height:16px; stroke:var(--ink); stroke-width:1.8;}
+.rail-arrow.prev{left:-16px;}
+.rail-arrow.next{right:-16px;}
+@media(max-width:760px){.rail-arrow{display:none;}}
+.rail-cta{text-align:center; margin-top:24px;}
+
+/* ============ VIDEO REEL STRIP ============ */
+.reel-rail{display:flex; gap:20px; overflow-x:auto; padding:4px 4px 16px; scroll-snap-type:x mandatory; scrollbar-width:none;}
+.reel-rail::-webkit-scrollbar{display:none;}
+.reel-card{
+  flex:0 0 200px; aspect-ratio:9/16; position:relative; scroll-snap-align:start; overflow:hidden; background:var(--ink);
+  transition:transform .3s;
+}
+.reel-card:hover{transform:translateY(-4px);}
+.reel-card svg{width:100%; height:100%;}
+.reel-scrim{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,5,10,0.85) 100%);}
+.reel-play{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:48px; height:48px; border-radius:50%;
+  background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; transition:transform .2s;
+}
+.reel-card:hover .reel-play{transform:translate(-50%,-50%) scale(1.1);}
+.reel-play svg{width:16px; height:16px; fill:var(--ink); stroke:none; margin-left:2px;}
+.reel-caption{position:absolute; bottom:14px; left:14px; right:14px; color:#fff; font-size:12.5px; font-weight:500; line-height:1.35; z-index:2;}
+.reel-duration{position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.5); color:#fff; font-size:10px; padding:3px 8px; border-radius:10px; z-index:2;}
+
+/* ============ USP STRIP ============ */
+.usp-strip{background:var(--aubergine); color:var(--ivory); padding:30px 0;}
+.usp-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:22px;}
+@media(max-width:960px){.usp-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:560px){.usp-grid{grid-template-columns:repeat(2,1fr);}}
+.usp-item{display:flex; align-items:center; gap:12px; font-size:12.5px; letter-spacing:0.02em;}
+.usp-item svg{width:26px; height:26px; stroke:var(--gold-light); fill:none; stroke-width:1.3; flex-shrink:0;}
+.usp-item strong{display:block; font-family:'Marcellus'; font-size:14px; font-weight:400; color:var(--gold-light);}
+
+/* ============ PRODUCT GRID / SHOP ============ */
+.shop-section{padding:60px 0 40px; scroll-margin-top:88px;}
+.shop-layout{display:grid; grid-template-columns:250px 1fr; gap:40px; align-items:start;}
+@media(max-width:860px){.shop-layout{grid-template-columns:1fr;}}
+.filters{position:sticky; top:100px; border:1px solid var(--line); padding:26px; background:var(--paper);}
+.filters h3{font-size:12px; text-transform:uppercase; letter-spacing:0.14em; margin-bottom:6px; color:var(--ink-soft); font-weight:600; font-family:'Poppins';}
+.filter-group{padding:18px 0; border-bottom:1px solid var(--line);}
+.filter-group:last-child{border-bottom:none;}
+.filter-group summary{cursor:pointer; font-family:'Marcellus'; font-size:16px; display:flex; justify-content:space-between; align-items:center; list-style:none;}
+.filter-group summary::-webkit-details-marker{display:none;}
+.filter-group summary:after{content:'+'; font-size:18px; color:var(--rani); transition:transform .2s;}
+.filter-group[open] summary:after{transform:rotate(45deg);}
+.filter-opts{margin-top:14px; display:flex; flex-direction:column; gap:10px;}
+.filter-opts label{display:flex; align-items:center; gap:9px; font-size:13px; cursor:pointer; color:var(--ink-soft);}
+.filter-opts input{accent-color:var(--rani); width:14px; height:14px;}
+.clear-filters{margin-top:18px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rani); font-weight:600; border-bottom:1px solid var(--rani); padding-bottom:2px;}
+
+.shop-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:12px;}
+.result-count{font-size:13px; color:var(--ink-soft);}
+.sort-select{
+  border:1px solid var(--line); background:var(--paper); padding:10px 14px; font-size:12.5px; letter-spacing:0.03em;
+  font-family:'Poppins'; color:var(--ink);
+}
+
+.product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.product-grid{grid-template-columns:1fr 1fr; gap:14px;}}
+
+.card{position:relative; background:var(--paper); border:1px solid var(--line); transition:box-shadow .3s, transform .3s;}
+.card:hover{box-shadow:var(--shadow); transform:translateY(-4px);}
+.card-media{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--ivory-deep);}
+.card-media svg{width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.card:hover .card-media svg .pallu-fold{transform:translateX(6%) rotate(-2deg);}
+.card-media svg .pallu-fold{transition:transform .5s ease;}
+.card-badge{
+  position:absolute; top:12px; left:12px; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+  font-weight:700; padding:5px 10px; border-radius:20px; z-index:2;
+}
+.badge-new{background:var(--teal); color:#fff;}
+.badge-bestseller{background:var(--gold); color:var(--ink);}
+.badge-sale{background:var(--rani); color:#fff;}
+.card-wishlist{
+  position:absolute; top:10px; right:10px; z-index:2; width:34px; height:34px; border-radius:50%;
+  background:rgba(255,253,248,0.85); display:flex; align-items:center; justify-content:center; transition:background .2s;
+}
+.card-wishlist svg{width:16px; height:16px; stroke:var(--ink); fill:none; stroke-width:1.6; transition:.2s;}
+.card-wishlist.active svg{fill:var(--rani); stroke:var(--rani);}
+.card-quickadd{
+  position:absolute; left:0; right:0; bottom:0; background:var(--ink); color:var(--ivory); text-align:center;
+  padding:12px; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
+  transform:translateY(100%); transition:transform .3s; z-index:2;
+}
+.card:hover .card-quickadd{transform:translateY(0);}
+.card-info{padding:16px 16px 18px;}
+.card-info .region{font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--rani); font-weight:600;}
+.card-info h4{font-size:16px; margin:6px 0 4px; font-weight:400;}
+.card-rating{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--ink-soft); margin-bottom:8px;}
+.card-rating svg{width:11px; height:11px; fill:var(--gold);}
+.price-row{display:flex; align-items:center; gap:9px;}
+.price-row .now{font-size:16px; font-weight:600; font-family:'Marcellus';}
+.price-row .was{font-size:13px; color:var(--ink-soft); text-decoration:line-through;}
+.price-row .off{font-size:11.5px; color:var(--teal); font-weight:600;}
+
+.load-more-wrap{text-align:center; margin-top:36px;}
+
+/* ============ STORY BAND ============ */
+.story-band{background:var(--ink); color:var(--ivory); padding:90px 0; position:relative; overflow:hidden; scroll-margin-top:88px;}
+.story-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:center;}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr;}}
+.story-band .eyebrow{color:var(--gold-light);}
+.story-band h2{font-size:38px; margin:14px 0 20px; line-height:1.15;}
+.story-band p{color:#d9c3b0; font-size:14.5px; max-width:460px; margin-bottom:16px; font-weight:300;}
+.weaver-figures{display:flex; gap:30px; margin-top:26px;}
+.weaver-figures div strong{font-family:'Marcellus'; font-size:28px; color:var(--gold-light); display:block;}
+.weaver-figures div span{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#b89a86;}
+
+/* ============ TESTIMONIALS ============ */
+.testi-section{padding:80px 0;}
+.testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+@media(max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{background:var(--paper); border:1px solid var(--line); padding:28px; position:relative;}
+.testi-stars{display:flex; gap:3px; margin-bottom:14px;}
+.testi-stars svg{width:13px; height:13px; fill:var(--gold);}
+.testi-card p{font-size:14px; color:var(--ink-soft); margin-bottom:18px; font-style:italic;}
+.testi-who{display:flex; align-items:center; gap:12px;}
+.testi-avatar{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Marcellus'; color:#fff; font-size:15px;}
+.testi-who strong{font-size:13.5px; display:block;}
+.testi-who span{font-size:11px; color:var(--ink-soft);}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{background:var(--aubergine); color:var(--ivory); padding:70px 0; text-align:center; position:relative;}
+.newsletter h2{font-size:32px; margin-bottom:10px;}
+.newsletter p{color:#d9c3b0; margin-bottom:26px; font-size:14px;}
+.newsletter-form{display:flex; justify-content:center; gap:0; max-width:440px; margin:0 auto;}
+.newsletter-form input{flex:1; padding:15px 18px; border:1px solid var(--gold); background:transparent; color:var(--ivory); font-family:'Poppins'; font-size:13.5px;}
+.newsletter-form input::placeholder{color:#c8ab98;}
+.newsletter-form button{background:var(--gold); color:var(--ink); padding:15px 26px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700;}
+.newsletter-form button:hover{background:var(--gold-light);}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink); color:#cbb1a4; padding:64px 0 24px; font-size:13px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px;}
+@media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-grid h5{color:var(--gold-light); font-family:'Marcellus'; font-size:14px; font-weight:400; margin-bottom:16px; letter-spacing:0.03em;}
+.foot-grid ul li{margin-bottom:10px;}
+.foot-grid ul a:hover{color:var(--gold-light);}
+.foot-logo{font-family:'Marcellus'; font-size:24px; color:var(--ivory); margin-bottom:14px;}
+.foot-payments{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+.foot-payments span{border:1px solid #55393f; padding:5px 9px; font-size:10px; border-radius:3px; letter-spacing:0.04em;}
+.foot-bottom{border-top:1px solid #472832; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:11.5px; color:#9a7d70;}
+.foot-social{display:flex; gap:14px;}
+.foot-social svg{width:16px;height:16px; stroke:#cbb1a4; fill:none; stroke-width:1.5;}
+
+/* ============ CART DRAWER ============ */
+.overlay-dim{position:fixed; inset:0; background:rgba(43,10,18,0.5); z-index:90; opacity:0; pointer-events:none; transition:opacity .3s;}
+.overlay-dim.open{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; height:100%; width:min(420px,92vw); background:var(--paper); z-index:95;
+  transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; box-shadow:-20px 0 50px rgba(0,0,0,.2);
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid var(--line);}
+.drawer-head h3{font-size:20px;}
+.drawer-close{width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background .2s;}
+.drawer-close:hover{background:var(--ivory-deep);}
+.drawer-close svg{width:16px; height:16px; stroke:var(--ink); stroke-width:1.6;}
+.drawer-body{flex:1; overflow-y:auto; padding:20px 24px;}
+.cart-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);}
+.cart-thumb{width:64px; height:84px; flex-shrink:0; background:var(--ivory-deep);}
+.cart-thumb svg{width:100%; height:100%;}
+.cart-item-info{flex:1;}
+.cart-item-info h5{font-size:13.5px; font-weight:500; margin-bottom:4px;}
+.cart-item-info .meta{font-size:11px; color:var(--ink-soft); margin-bottom:8px;}
+.qty-control{display:flex; align-items:center; gap:10px; border:1px solid var(--line); width:fit-content;}
+.qty-control button{width:26px; height:26px; font-size:14px;}
+.qty-control span{font-size:12.5px; min-width:14px; text-align:center;}
+.cart-item-price{font-family:'Marcellus'; font-size:14px; text-align:right;}
+.remove-item{font-size:10.5px; color:var(--rani); text-transform:uppercase; letter-spacing:0.05em; margin-top:8px; display:inline-block;}
+.empty-state{text-align:center; padding:60px 20px; color:var(--ink-soft);}
+.empty-state svg{width:52px; height:52px; stroke:var(--line); stroke-width:1; margin:0 auto 16px;}
+.drawer-foot{padding:22px 24px; border-top:1px solid var(--line);}
+.subtotal-row{display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px;}
+.subtotal-row strong{font-family:'Marcellus'; font-size:18px;}
+.ship-note{font-size:11.5px; color:var(--ink-soft); margin-bottom:16px;}
+.drawer-foot .btn{width:100%; justify-content:center;}
+
+/* ============ QUICK VIEW MODAL ============ */
+.modal-overlay{position:fixed; inset:0; background:rgba(43,10,18,0.6); z-index:110; display:none; align-items:center; justify-content:center; padding:20px;}
+.modal-overlay.open{display:flex;}
+.qv-modal{background:var(--paper); max-width:920px; width:100%; max-height:88vh; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; position:relative;}
+@media(max-width:700px){.qv-modal{grid-template-columns:1fr;}}
+.qv-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%; background:var(--paper); display:flex; align-items:center; justify-content:center; z-index:3; border:1px solid var(--line);}
+.qv-close svg{width:16px; height:16px; stroke:var(--ink); stroke-width:1.6;}
+.qv-media{background:var(--ivory-deep); aspect-ratio:3/4;}
+.qv-media svg{width:100%; height:100%;}
+.qv-info{padding:34px;}
+.qv-info .region{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--rani); font-weight:600;}
+.qv-info h2{font-size:26px; margin:8px 0 10px;}
+.qv-rating{display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:12.5px; color:var(--ink-soft);}
+.qv-rating svg{width:12px; height:12px; fill:var(--gold);}
+.qv-price{display:flex; align-items:center; gap:10px; margin-bottom:20px;}
+.qv-price .now{font-size:24px; font-family:'Marcellus';}
+.qv-price .was{text-decoration:line-through; color:var(--ink-soft); font-size:15px;}
+.qv-price .off{color:var(--teal); font-size:12.5px; font-weight:600;}
+.qv-desc{font-size:13.5px; color:var(--ink-soft); margin-bottom:20px; line-height:1.7;}
+.qv-section-label{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:10px; color:var(--ink);}
+.blouse-opts{display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap;}
+.blouse-opts button{border:1px solid var(--line); padding:9px 16px; font-size:12.5px; transition:all .2s;}
+.blouse-opts button.active,.blouse-opts button:hover{border-color:var(--rani); background:var(--rani); color:#fff;}
+.qv-actions{display:flex; gap:12px; margin-bottom:20px;}
+.qv-actions .qty-control{border:1px solid var(--line);}
+.qv-meta-list{font-size:12.5px; color:var(--ink-soft); display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--line); padding-top:18px;}
+.qv-meta-list li{display:flex; justify-content:space-between;}
+.qv-meta-list li span:first-child{color:var(--ink); font-weight:500;}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--ivory);
+  padding:14px 26px; font-size:13px; border-radius:30px; z-index:200; opacity:0; pointer-events:none; transition:all .3s;
+  display:flex; align-items:center; gap:10px;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px; height:16px; stroke:var(--gold-light); stroke-width:2;}
+
+/* ============ MOBILE NAV ============ */
+.mobile-nav{
+  position:fixed; inset:0; background:var(--ivory); z-index:120; display:none; flex-direction:column; padding:24px;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav .close-row{display:flex; justify-content:flex-end; margin-bottom:40px;}
+.mobile-nav a{font-family:'Marcellus'; font-size:26px; padding:16px 0; border-bottom:1px solid var(--line);}
+
+/* misc */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+:focus-visible{outline:2px solid var(--rani); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="header-row">
+    <button class="burger icon-btn" id="burgerBtn" aria-label="Open menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="#" class="logo">Nav<em>ya</em><small>Sarees &nbsp;·&nbsp; Est. Belagavi</small></a>
+    <nav class="main-nav">
+      <a href="#shop">Shop All</a>
+      <a href="#categories">Kanjivaram</a>
+      <a href="#categories">Banarasi</a>
+      <a href="#categories">Cotton</a>
+      <a href="#story">Our Weavers</a>
+      <a href="#shop">Sale</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="accountBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </button>
+      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4c2-.3 3.8.7 6.4 3 2.6-2.3 4.4-3.3 6.4-3 3.6.5 5.2 4.2 3.6 7.7C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="badge-count" id="wishlistCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4.7 3H2"/><circle cx="9.5" cy="20" r="1"/><circle cx="17.5" cy="20" r="1"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV ============ -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="close-row">
+    <button class="icon-btn" id="mobileNavClose"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+  </div>
+  <a href="#shop">Shop All</a>
+  <a href="#categories">Kanjivaram</a>
+  <a href="#categories">Banarasi</a>
+  <a href="#story">Our Weavers</a>
+  <a href="#shop">Sale</a>
+</div>
+
+<!-- ============ SEARCH OVERLAY ============ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search sarees — try 'Kanjivaram', 'wedding', 'mustard'…" autocomplete="off">
+    <div class="search-hint">
+      <span onclick="quickSearch('Kanjivaram')">Kanjivaram</span>
+      <span onclick="quickSearch('Banarasi')">Banarasi</span>
+      <span onclick="quickSearch('Wedding')">Wedding Edit</span>
+      <span onclick="quickSearch('Cotton')">Cotton Handloom</span>
+      <span onclick="quickSearch('Party')">Party Wear</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero-slider" id="heroSlider">
+  <!-- slides injected by JS -->
+  <div class="slider-nav">
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+  <button class="slider-arrow prev" id="sliderPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="slider-arrow next" id="sliderNext" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</section>
+
+<!-- ============ NEW ARRIVALS ============ -->
+<section class="rail-section" id="newArrivals">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Fresh on the Loom</span>
+        <h2>New arrivals</h2>
+      </div>
+      <p>The latest weaves in-stock, added this week.</p>
+    </div>
+    <div class="rail-wrap">
+      <button class="rail-arrow prev" onclick="scrollRail('newArrivalsRail',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="product-rail" id="newArrivalsRail"></div>
+      <button class="rail-arrow next" onclick="scrollRail('newArrivalsRail',1)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="rail-cta"><a href="#shop" class="btn btn-outline">View All New Arrivals</a></div>
+  </div>
+</section>
+
+<!-- ============ CATEGORY RAIL ============ -->
+<section class="cat-section" id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Shop by Weave</span>
+        <h2>Find your six yards</h2>
+      </div>
+      <p>From temple-town silks to breezy handloom cottons — filtered by fabric, ready in one tap.</p>
+    </div>
+    <div class="cat-rail" id="catRail"></div>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="rail-section" id="bestSellers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Most Loved</span>
+        <h2>Best sellers</h2>
+      </div>
+      <p>The sarees our customers keep coming back for.</p>
+    </div>
+    <div class="rail-wrap">
+      <button class="rail-arrow prev" onclick="scrollRail('bestSellersRail',-1)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="product-rail" id="bestSellersRail"></div>
+      <button class="rail-arrow next" onclick="scrollRail('bestSellersRail',1)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="rail-cta"><a href="#shop" class="btn btn-outline">View All Best Sellers</a></div>
+  </div>
+</section>
+
+<!-- ============ SHOP VIA VIDEO ============ -->
+<section class="rail-section" id="shopVideo">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Watch & Shop</span>
+        <h2>Shop via video</h2>
+      </div>
+      <p>Draping tips, weaving stories, and try-on hauls from the Navya studio.</p>
+    </div>
+    <div class="reel-rail" id="reelRail"></div>
+  </div>
+</section>
+
+<!-- ============ USP STRIP ============ -->
+<section class="usp-strip">
+  <div class="wrap usp-grid">
+    <div class="usp-item"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg><div><strong>Certified Handloom</strong>Loom-mark verified</div></div>
+    <div class="usp-item"><svg viewBox="0 0 24 24"><path d="M3 12h13l-3-3m3 3l-3 3M16 5h2l3 4v6h-3"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><strong>Free Shipping</strong>No minimum spend</div></div>
+    <div class="usp-item"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 00-14.9-3M4 14a8 8 0 0014.9 3"/></svg><div><strong>7-Day Returns</strong>Easy exchange</div></div>
+    <div class="usp-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><strong>Styling Support</strong>Real people, real fast</div></div>
+    <div class="usp-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1"/><circle cx="8.5" cy="10.5" r="2"/><path d="M3 16l5-4 3 3 4-5 6 6"/></svg><div><strong>True-to-Fabric Photos</strong>What you see is what you get</div></div>
+    <div class="usp-item"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg><div><strong>Secure Payment</strong>UPI, cards & COD</div></div>
+  </div>
+</section>
+
+<!-- ============ SHOP GRID ============ -->
+<section class="shop-section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The Full Collection</span>
+        <h2>Shop all sarees</h2>
+      </div>
+    </div>
+    <div class="shop-layout">
+      <aside class="filters">
+        <h3>Refine</h3>
+        <details class="filter-group" open>
+          <summary>Fabric</summary>
+          <div class="filter-opts" id="filterFabric"></div>
+        </details>
+        <details class="filter-group" open>
+          <summary>Occasion</summary>
+          <div class="filter-opts" id="filterOccasion"></div>
+        </details>
+        <details class="filter-group">
+          <summary>Price</summary>
+          <div class="filter-opts" id="filterPrice"></div>
+        </details>
+        <div class="clear-filters" id="clearFilters">Clear all filters</div>
+      </aside>
+      <div>
+        <div class="shop-toolbar">
+          <span class="result-count" id="resultCount">16 sarees</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="popularity">Sort: Popularity</option>
+            <option value="new">Sort: Newest</option>
+            <option value="low">Sort: Price — Low to High</option>
+            <option value="high">Sort: Price — High to Low</option>
+          </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="load-more-wrap"><button class="btn btn-outline" id="loadMoreBtn">Load More Sarees</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY BAND ============ -->
+<section class="story-band" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <span class="eyebrow">Behind the Loom</span>
+      <h2>Woven by hand, worn with intention.</h2>
+      <p>Each Navya saree passes through 4 to 11 pairs of hands before it reaches you — dyeing, warping, weaving, and finishing, largely unchanged for generations.</p>
+      <p>We pay weavers within 48 hours of delivery, above prevailing cluster rates, and publish our sourcing on every product page.</p>
+      <a href="#shop" class="btn btn-gold">Read Our Sourcing Promise</a>
+    </div>
+    <div class="weaver-figures">
+      <div><strong>11</strong><span>Days per Kanjivaram</span></div>
+      <div><strong>48hr</strong><span>Weaver Payout</span></div>
+      <div><strong>0%</strong><span>Power-loom Mixed In</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi-section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">From Our Customers</span><h2>32,000 women, one drape</h2></div></div>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="wrap">
+    <h2>Get 10% off your first order</h2>
+    <p>Join the Navya circle for early access to new weaves and festive drops.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Navya Sarees</div>
+        <p style="max-width:260px; font-size:12.5px; color:#a98a7c;">Handwoven sarees sourced direct from weaving clusters across India. Belagavi, Karnataka.</p>
+        <div class="foot-payments">
+          <span>UPI</span><span>VISA</span><span>Mastercard</span><span>RuPay</span><span>COD</span>
+        </div>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul><li><a href="#shop">Kanjivaram Silk</a></li><li><a href="#shop">Banarasi</a></li><li><a href="#shop">Cotton Handloom</a></li><li><a href="#shop">Party Wear</a></li><li><a href="#shop">Bridal Edit</a></li></ul>
+      </div>
+      <div>
+        <h5>Help</h5>
+        <ul><li><a href="#">Track Order</a></li><li><a href="#">Shipping & Returns</a></li><li><a href="#">Size & Blouse Guide</a></li><li><a href="#">Saree Care</a></li><li><a href="#">Contact Us</a></li></ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#story">Our Weavers</a></li><li><a href="#">Sourcing Promise</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Navya Sarees. All rights reserved. Prototype design.</span>
+      <div class="foot-social">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.1 1.5A4.5 4.5 0 0012 8v1A10.66 10.66 0 013 4s-4 9 5 13a11.6 11.6 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.1-1A7.7 7.7 0 0023 3z"/></svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay-dim" id="overlayDim"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button class="drawer-close" id="cartClose"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+    <div class="ship-note" id="shipNote">Add more to unlock free shipping</div>
+    <button class="btn btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ============ WISHLIST DRAWER ============ -->
+<div class="drawer" id="wishlistDrawer" style="right:0;">
+  <div class="drawer-head">
+    <h3>Your Wishlist</h3>
+    <button class="drawer-close" id="wishlistClose"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+  </div>
+  <div class="drawer-body" id="wishlistBody"></div>
+</div>
+
+<!-- ============ CHECKOUT DRAWER ============ -->
+<div class="drawer" id="checkoutDrawer">
+  <div class="drawer-head">
+    <h3>Checkout</h3>
+    <button class="drawer-close" id="checkoutClose"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="qv-section-label">Delivery Address</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+      <input placeholder="Full Name" style="padding:12px; border:1px solid var(--line); font-family:'Poppins'; font-size:13px;">
+      <input placeholder="Phone Number" style="padding:12px; border:1px solid var(--line); font-family:'Poppins'; font-size:13px;">
+      <input placeholder="Address, City, PIN Code" style="padding:12px; border:1px solid var(--line); font-family:'Poppins'; font-size:13px;">
+    </div>
+    <div class="qv-section-label">Payment Method</div>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px; font-size:13px;">
+      <label style="display:flex; gap:10px; align-items:center;"><input type="radio" name="pay" checked> UPI</label>
+      <label style="display:flex; gap:10px; align-items:center;"><input type="radio" name="pay"> Credit / Debit Card</label>
+      <label style="display:flex; gap:10px; align-items:center;"><input type="radio" name="pay"> Cash on Delivery</label>
+    </div>
+    <div class="subtotal-row"><span>Order Total</span><strong id="checkoutTotal">₹0</strong></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-primary" id="placeOrderBtn">Place Order</button>
+  </div>
+</div>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal-overlay" id="qvOverlay">
+  <div class="qv-modal" id="qvModal"></div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg"></span></div>
+
+<script>
+/* ================= PRODUCT DATA ================= */
+const PRODUCTS = [
+  {id:1, name:"Wine Zari Kanjivaram", fabric:"Kanjivaram", region:"Kanchipuram, TN", occasion:"Wedding", price:8999, mrp:12999, badge:"Bestseller", rating:4.8, reviews:412, c1:"#7A1531", c2:"#9C1B3D", new:false},
+  {id:2, name:"Emerald Temple Kanjivaram", fabric:"Kanjivaram", region:"Kanchipuram, TN", occasion:"Wedding", price:9499, mrp:13999, badge:"", rating:4.7, reviews:298, c1:"#0B6E63", c2:"#12897A", new:false},
+  {id:3, name:"Royal Blue Meenakari Banarasi", fabric:"Banarasi", region:"Varanasi, UP", occasion:"Festive", price:7499, mrp:10999, badge:"New", rating:4.6, reviews:151, c1:"#1B2A6B", c2:"#2C3F94", new:true},
+  {id:4, name:"Blush Pink Katan Banarasi", fabric:"Banarasi", region:"Varanasi, UP", occasion:"Wedding", price:7999, mrp:10499, badge:"", rating:4.9, reviews:387, c1:"#C81E5C", c2:"#E85484", new:false},
+  {id:5, name:"Mustard Handloom Cotton", fabric:"Cotton", region:"Shantipur, WB", occasion:"Casual", price:1899, mrp:2599, badge:"Bestseller", rating:4.5, reviews:520, c1:"#C8932F", c2:"#E0AE55", new:false},
+  {id:6, name:"Indigo Ikat Handloom Cotton", fabric:"Cotton", region:"Sambalpur, OD", occasion:"Casual", price:2199, mrp:2199, badge:"", rating:4.6, reviews:203, c1:"#223A5E", c2:"#35578A", new:false},
+  {id:7, name:"Coral Floral Georgette", fabric:"Georgette", region:"Surat, GJ", occasion:"Party", price:3499, mrp:4999, badge:"Sale", rating:4.4, reviews:167, c1:"#E1583F", c2:"#F17B5E", new:false},
+  {id:8, name:"Lavender Mist Georgette", fabric:"Georgette", region:"Surat, GJ", occasion:"Party", price:3299, mrp:3299, badge:"", rating:4.5, reviews:98, c1:"#7A5FA0", c2:"#9C82C4", new:false},
+  {id:9, name:"Gold Shimmer Organza", fabric:"Organza", region:"Bengaluru, KA", occasion:"Festive", price:5499, mrp:5499, badge:"New", rating:4.7, reviews:76, c1:"#C89B3C", c2:"#E8C976", new:true},
+  {id:10, name:"Sage Green Linen", fabric:"Linen", region:"Kannur, KL", occasion:"Casual", price:2799, mrp:2799, badge:"", rating:4.6, reviews:144, c1:"#6E7F5B", c2:"#8FA378", new:false},
+  {id:11, name:"Rust Tussar Silk", fabric:"Tussar Silk", region:"Bhagalpur, JH", occasion:"Festive", price:4299, mrp:5299, badge:"", rating:4.5, reviews:112, c1:"#B4552C", c2:"#D07847", new:false},
+  {id:12, name:"Ivory Gold Chanderi", fabric:"Chanderi", region:"Chanderi, MP", occasion:"Wedding", price:4799, mrp:5999, badge:"", rating:4.7, reviews:189, c1:"#D8B98C", c2:"#EAD6AE", new:false},
+  {id:13, name:"Heritage Patola Silk", fabric:"Patola", region:"Patan, GJ", occasion:"Wedding", price:15999, mrp:19999, badge:"Bestseller", rating:4.9, reviews:64, c1:"#A0203F", c2:"#C89B3C", new:false},
+  {id:14, name:"Magenta Bandhani", fabric:"Bandhani", region:"Jaipur, RJ", occasion:"Festive", price:3899, mrp:3899, badge:"", rating:4.6, reviews:231, c1:"#C81E5C", c2:"#7A1531", new:false},
+  {id:15, name:"Peacock Paithani", fabric:"Paithani", region:"Paithan, MH", occasion:"Wedding", price:11999, mrp:14999, badge:"New", rating:4.8, reviews:53, c1:"#0B6E63", c2:"#4A1942", new:true},
+  {id:16, name:"Sunset Ombre Chiffon", fabric:"Chiffon", region:"Mumbai, MH", occasion:"Party", price:2999, mrp:3999, badge:"Sale", rating:4.4, reviews:176, c1:"#E1583F", c2:"#C81E5C", new:false},
+];
+const GOLD="#C89B3C";
+
+/* ================= SVG SAREE GENERATOR ================= */
+function sareeSVG(c1,c2,opts={}){
+  const big = opts.big;
+  const vb = big ? "0 0 300 400" : "0 0 240 320";
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g${c1.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+      <pattern id="p${c1.replace('#','')}" width="26" height="26" patternUnits="userSpaceOnUse">
+        <path d="M13,3 C20,1 24,8 20,14 C18,18 12,19 8,15 C4,11 6,4 13,3 Z" fill="${GOLD}" opacity="0.16"/>
+      </pattern>
+    </defs>
+    <rect class="fold" width="100%" height="100%" fill="url(#g${c1.replace('#','')})"/>
+    <rect class="fold" width="100%" height="100%" fill="url(#p${c1.replace('#','')})"/>
+    <rect class="fold" x="0" y="0" width="14" height="100%" fill="${GOLD}" opacity="0.55"/>
+    <rect class="fold" x="14" y="0" width="4" height="100%" fill="${c1}" opacity="0.5"/>
+    <g class="fold pallu-fold">
+      <polygon points="${big?'190,0 300,0 300,400 240,400':'150,0 240,0 240,320 195,320'}" fill="${c2}" opacity="0.85"/>
+      <polygon points="${big?'190,0 300,0 300,400 240,400':'150,0 240,0 240,320 195,320'}" fill="url(#p${c1.replace('#','')})"/>
+      ${Array.from({length:big?9:7}).map((_,i)=>`<line class="fold" x1="${big?200+i*11:158+i*9}" y1="0" x2="${big?200+i*11:158+i*9}" y2="${big?400:320}" stroke="${GOLD}" stroke-width="1.2" opacity="0.4"/>`).join('')}
+    </g>
+    <rect class="fold" y="${big?'40':'30'}" width="100%" height="6" fill="${GOLD}" opacity="0.6"/>
+    <rect class="fold" y="${big?'360':'286'}" width="100%" height="6" fill="${GOLD}" opacity="0.6"/>
+  </svg>`;
+}
+
+/* ================= STATE ================= */
+let cart = [];
+let wishlist = new Set();
+let visibleCount = 9;
+let activeFilters = {fabric:new Set(), occasion:new Set(), price:new Set()};
+let sortBy = "popularity";
+let searchQuery = "";
+
+/* ================= HERO SLIDER: ARCH SCENE BACKGROUND ================= */
+function archSceneSVG(tint1, tint2, figureC1, figureC2){
+  const id = Math.random().toString(36).slice(2,8);
+  return `<svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${tint1}"/>
+        <stop offset="100%" stop-color="${tint2}"/>
+      </linearGradient>
+      <pattern id="jaali${id}" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="26" height="26" fill="none"/>
+        <rect x="10" y="10" width="6" height="6" fill="#E8C976" opacity="0.14"/>
+      </pattern>
+      <linearGradient id="fig${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${figureC1}"/>
+        <stop offset="100%" stop-color="${figureC2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="1400" height="900" fill="url(#bg${id})"/>
+    <rect width="1400" height="900" fill="url(#jaali${id})"/>
+    <!-- colonnade of arches -->
+    <g opacity="0.5">
+      ${Array.from({length:6}).map((_,i)=>{
+        const x = 60 + i*230;
+        return `<path d="M${x},900 L${x},420 A115,115 0 0,1 ${x+230},420 L${x+230},900 Z" fill="none" stroke="#E8C976" stroke-width="3" opacity="0.35"/>`;
+      }).join('')}
+    </g>
+    <g opacity="0.28">
+      ${Array.from({length:6}).map((_,i)=>{
+        const x = -60 + i*230;
+        return `<path d="M${x},900 L${x},480 A100,100 0 0,1 ${x+200},480 L${x+200},900 Z" fill="${tint2}" />`;
+      }).join('')}
+    </g>
+    <!-- abstract draped figure, left third -->
+    <g transform="translate(120,140)">
+      <ellipse cx="130" cy="55" rx="46" ry="52" fill="url(#fig${id})" opacity="0.92"/>
+      <path d="M60,120 C40,260 20,420 60,640 C90,720 190,720 220,640 C255,420 235,260 200,120 C170,150 90,150 60,120 Z" fill="url(#fig${id})" opacity="0.92"/>
+      <path d="M195,150 C280,190 330,260 300,420 C280,520 230,560 190,600" fill="none" stroke="${GOLD}" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+      <path d="M195,150 C280,190 330,260 300,420 C280,520 230,560 190,600" fill="none" stroke="${figureC2}" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+      ${Array.from({length:5}).map((_,i)=>`<line x1="${70+i*30}" y1="180" x2="${70+i*30}" y2="620" stroke="${GOLD}" stroke-width="2" opacity="0.25"/>`).join('')}
+    </g>
+    <rect y="860" width="1400" height="40" fill="${tint1}"/>
+  </svg>`;
+}
+
+const SLIDES = [
+  {
+    eyebrow:"Handwoven · Six Yards · Modern House",
+    title:'The drape that carries <em>a thousand hands.</em>',
+    text:"Navya sources directly from master weaving clusters across India — Kanchipuram to Varanasi — so every saree you wear supports the loom it came from.",
+    coupon:null,
+    primaryBtn:{label:"Shop the Edit", href:"#shop"},
+    secondaryBtn:{label:"Meet the Weavers", href:"#story"},
+    stats:[["240+","Weaver Families"],["18","Weaving Clusters"],["4.8★","32,000+ Reviews"]],
+    tint1:"#4A1942", tint2:"#2E0F2A", fig1:"#C81E5C", fig2:"#7A1531"
+  },
+  {
+    eyebrow:"Festive Offer",
+    title:"Flat 20% off <em>Kanjivaram &amp; Banarasi.</em>",
+    text:"Our most-loved bridal weaves, at festive prices — for a limited time only.",
+    coupon:"FESTIVE20",
+    primaryBtn:{label:"Shop the Sale", href:"#shop"},
+    secondaryBtn:null,
+    stats:null,
+    tint1:"#7A1531", tint2:"#9C1348", fig1:"#C89B3C", fig2:"#E8C976"
+  },
+  {
+    eyebrow:"This Weekend Only",
+    title:"Free shipping, <em>every order.</em>",
+    text:"No minimum spend. Delivered across India in 4–7 days, tracked door to door.",
+    coupon:"FREESHIP",
+    primaryBtn:{label:"Explore Collection", href:"#shop"},
+    secondaryBtn:null,
+    stats:null,
+    tint1:"#084F47", tint2:"#0B6E63", fig1:"#E8C976", fig2:"#C89B3C"
+  },
+  {
+    eyebrow:"New Arrival",
+    title:"The Peacock <em>Paithani Edit.</em>",
+    text:"Hand-loomed in Paithan, Maharashtra — only 40 pieces released this month.",
+    coupon:null,
+    primaryBtn:{label:"View New Arrivals", href:"#shop"},
+    secondaryBtn:{label:"Our Sourcing Promise", href:"#story"},
+    stats:null,
+    tint1:"#2E0F2A", tint2:"#0B6E63", fig1:"#0B6E63", fig2:"#4A1942"
+  }
+];
+
+const heroSlider = document.getElementById('heroSlider');
+const sliderDotsEl = document.getElementById('sliderDots');
+let slideIndex = 0;
+let slideTimer;
+
+function renderSlides(){
+  const slidesHTML = SLIDES.map((s,i)=>`
+    <div class="slide" data-i="${i}">
+      <div class="slide-bg">${archSceneSVG(s.tint1,s.tint2,s.fig1,s.fig2)}</div>
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <span class="eyebrow">${s.eyebrow}</span>
+        <h1>${s.title}</h1>
+        <p>${s.text}</p>
+        ${s.coupon?`<div class="coupon-chip"><span>Use code&nbsp;<strong>${s.coupon}</strong></span><button onclick="copyCoupon('${s.coupon}')">Copy Code</button></div>`:''}
+        <div class="btn-row">
+          <a href="${s.primaryBtn.href}" class="btn btn-primary">${s.primaryBtn.label}</a>
+          ${s.secondaryBtn?`<a href="${s.secondaryBtn.href}" class="btn btn-outline">${s.secondaryBtn.label}</a>`:''}
+        </div>
+        ${s.stats?`<div class="hero-stats">${s.stats.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('')}</div>`:''}
+      </div>
+    </div>`).join('');
+  heroSlider.insertAdjacentHTML('afterbegin', slidesHTML);
+  sliderDotsEl.innerHTML = SLIDES.map((_,i)=>`<span class="slider-dot" data-i="${i}" onclick="goToSlide(${i})"></span>`).join('');
+  goToSlide(0, true);
+}
+function goToSlide(i, initial){
+  slideIndex = (i+SLIDES.length)%SLIDES.length;
+  document.querySelectorAll('.slide').forEach(el=>el.classList.toggle('active', +el.dataset.i===slideIndex));
+  document.querySelectorAll('.slider-dot').forEach(el=>el.classList.toggle('active', +el.dataset.i===slideIndex));
+  if(!initial) restartAutoplay();
+}
+function restartAutoplay(){
+  clearInterval(slideTimer);
+  slideTimer = setInterval(()=>goToSlide(slideIndex+1,true), 5500);
+}
+document.getElementById('sliderNext').onclick = ()=>goToSlide(slideIndex+1);
+document.getElementById('sliderPrev').onclick = ()=>goToSlide(slideIndex-1);
+heroSlider.addEventListener('mouseenter', ()=>clearInterval(slideTimer));
+heroSlider.addEventListener('mouseleave', restartAutoplay);
+renderSlides();
+restartAutoplay();
+
+function copyCoupon(code){
+  if(navigator.clipboard){ navigator.clipboard.writeText(code).catch(()=>{}); }
+  showToast(`Code "${code}" copied — apply it at checkout`);
+}
+
+/* ================= HEADER: SOLIDIFY ON SCROLL ================= */
+const siteHeader = document.querySelector('header');
+function onHeaderScroll(){
+  siteHeader.classList.toggle('scrolled', window.scrollY > 60);
+}
+window.addEventListener('scroll', onHeaderScroll);
+onHeaderScroll();
+
+/* ================= RENDER: CATEGORY RAIL ================= */
+const CATS = [
+  {name:"Kanjivaram", c1:"#7A1531", c2:"#9C1B3D"},
+  {name:"Banarasi", c1:"#1B2A6B", c2:"#2C3F94"},
+  {name:"Cotton", c1:"#C8932F", c2:"#E0AE55"},
+  {name:"Georgette", c1:"#E1583F", c2:"#F17B5E"},
+  {name:"Organza", c1:"#C89B3C", c2:"#E8C976"},
+  {name:"Linen", c1:"#6E7F5B", c2:"#8FA378"},
+  {name:"Patola", c1:"#A0203F", c2:"#C89B3C"},
+  {name:"Paithani", c1:"#0B6E63", c2:"#4A1942"},
+];
+document.getElementById('catRail').innerHTML = CATS.map(c=>`
+  <div class="cat-item" onclick="filterByFabric('${c.name}')">
+    <div class="cat-circle">${sareeSVG(c.c1,c.c2)}</div>
+    <span>${c.name}</span>
+  </div>`).join('');
+function filterByFabric(name){
+  activeFilters.fabric = new Set([name]);
+  syncFilterUI();
+  renderGrid();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= FILTERS UI ================= */
+const fabrics=[...new Set(PRODUCTS.map(p=>p.fabric))];
+const occasions=[...new Set(PRODUCTS.map(p=>p.occasion))];
+document.getElementById('filterFabric').innerHTML = fabrics.map(f=>`
+  <label><input type="checkbox" value="${f}" onchange="toggleFilter('fabric','${f}',this.checked)"> ${f}</label>`).join('');
+document.getElementById('filterOccasion').innerHTML = occasions.map(o=>`
+  <label><input type="checkbox" value="${o}" onchange="toggleFilter('occasion','${o}',this.checked)"> ${o}</label>`).join('');
+const priceRanges=[["Under ₹3,000",0,3000],["₹3,000 – ₹6,000",3000,6000],["₹6,000 – ₹10,000",6000,10000],["Above ₹10,000",10000,999999]];
+document.getElementById('filterPrice').innerHTML = priceRanges.map(([label,min,max])=>`
+  <label><input type="checkbox" onchange="togglePriceFilter(${min},${max},this.checked)"> ${label}</label>`).join('');
+
+function toggleFilter(type,val,checked){
+  if(checked) activeFilters[type].add(val); else activeFilters[type].delete(val);
+  visibleCount=9; renderGrid();
+}
+let priceFilterRanges=[];
+function togglePriceFilter(min,max,checked){
+  if(checked) priceFilterRanges.push([min,max]);
+  else priceFilterRanges = priceFilterRanges.filter(r=>!(r[0]===min&&r[1]===max));
+  visibleCount=9; renderGrid();
+}
+function syncFilterUI(){
+  document.querySelectorAll('#filterFabric input').forEach(i=>i.checked = activeFilters.fabric.has(i.value));
+}
+document.getElementById('clearFilters').onclick = ()=>{
+  activeFilters={fabric:new Set(),occasion:new Set(),price:new Set()};
+  priceFilterRanges=[];
+  document.querySelectorAll('.filters input[type=checkbox]').forEach(i=>i.checked=false);
+  searchQuery="";
+  visibleCount=9; renderGrid();
+};
+document.getElementById('sortSelect').onchange = (e)=>{ sortBy=e.target.value; renderGrid(); };
+document.getElementById('loadMoreBtn').onclick = ()=>{ visibleCount+=9; renderGrid(); };
+
+/* ================= RENDER: PRODUCT GRID ================= */
+function getFiltered(){
+  let list = PRODUCTS.filter(p=>{
+    if(activeFilters.fabric.size && !activeFilters.fabric.has(p.fabric)) return false;
+    if(activeFilters.occasion.size && !activeFilters.occasion.has(p.occasion)) return false;
+    if(priceFilterRanges.length && !priceFilterRanges.some(([mn,mx])=>p.price>=mn && p.price<mx)) return false;
+    if(searchQuery){
+      const q=searchQuery.toLowerCase();
+      if(!(p.name.toLowerCase().includes(q)||p.fabric.toLowerCase().includes(q)||p.occasion.toLowerCase().includes(q)||p.region.toLowerCase().includes(q))) return false;
+    }
+    return true;
+  });
+  if(sortBy==="low") list.sort((a,b)=>a.price-b.price);
+  else if(sortBy==="high") list.sort((a,b)=>b.price-a.price);
+  else if(sortBy==="new") list.sort((a,b)=>(b.new-a.new));
+  else list.sort((a,b)=>b.reviews-a.reviews);
+  return list;
+}
+
+function cardHTML(p){
+  return `<div class="card">
+      <div class="card-media" onclick="openQuickView(${p.id})">
+        ${p.badge?`<span class="card-badge badge-${p.badge.toLowerCase()}">${p.badge}</span>`:''}
+        <button class="card-wishlist ${wishlist.has(p.id)?'active':''}" onclick="event.stopPropagation(); toggleWishlist(${p.id})" aria-label="Add to wishlist">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4c2-.3 3.8.7 6.4 3 2.6-2.3 4.4-3.3 6.4-3 3.6.5 5.2 4.2 3.6 7.7C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+        ${sareeSVG(p.c1,p.c2)}
+        <button class="card-quickadd" onclick="event.stopPropagation(); addToCart(${p.id})">+ Quick Add</button>
+      </div>
+      <div class="card-info">
+        <div class="region">${p.region}</div>
+        <h4>${p.name}</h4>
+        <div class="card-rating">${starIcons(p.rating)} <span>${p.rating} (${p.reviews})</span></div>
+        <div class="price-row">
+          <span class="now">₹${p.price.toLocaleString('en-IN')}</span>
+          ${p.mrp>p.price?`<span class="was">₹${p.mrp.toLocaleString('en-IN')}</span><span class="off">${Math.round((1-p.price/p.mrp)*100)}% off</span>`:''}
+        </div>
+      </div>
+    </div>`;
+}
+function renderGrid(){
+  const list = getFiltered();
+  document.getElementById('resultCount').textContent = `${list.length} saree${list.length!==1?'s':''}`;
+  const shown = list.slice(0,visibleCount);
+  document.getElementById('productGrid').innerHTML = shown.map(cardHTML).join('');
+  document.getElementById('loadMoreBtn').style.display = visibleCount>=list.length ? 'none':'inline-flex';
+}
+function starIcons(rating){
+  return Array.from({length:5}).map((_,i)=>`<svg viewBox="0 0 24 24" style="opacity:${i<Math.round(rating)?1:0.25}"><polygon points="12,2 15,9 22,9.5 17,14.5 18.5,22 12,18 5.5,22 7,14.5 2,9.5 9,9"/></svg>`).join('');
+}
+renderGrid();
+
+/* ================= RENDER: NEW ARRIVALS & BEST SELLERS RAILS ================= */
+function scrollRail(id, dir){
+  document.getElementById(id).scrollBy({left: dir*260, behavior:'smooth'});
+}
+const newArrivalsList = [...PRODUCTS].sort((a,b)=>(b.new-a.new)).slice(0,8);
+document.getElementById('newArrivalsRail').innerHTML = newArrivalsList.map(cardHTML).join('');
+const bestSellersList = [...PRODUCTS].sort((a,b)=>b.reviews-a.reviews).slice(0,8);
+document.getElementById('bestSellersRail').innerHTML = bestSellersList.map(cardHTML).join('');
+
+/* ================= RENDER: SHOP VIA VIDEO ================= */
+const REELS = [
+  {title:"Draping the Kanjivaram in 60 seconds", dur:"0:58", c1:"#7A1531", c2:"#9C1B3D"},
+  {title:"Three ways to pleat your pallu", dur:"1:24", c1:"#0B6E63", c2:"#4A1942"},
+  {title:"Inside the Varanasi loom", dur:"2:10", c1:"#1B2A6B", c2:"#2C3F94"},
+  {title:"Festive try-on haul: Banarasi edit", dur:"1:47", c1:"#C81E5C", c2:"#7A1531"},
+  {title:"Cotton handloom, styled 3 ways", dur:"1:05", c1:"#C8932F", c2:"#E0AE55"},
+  {title:"Bridal Patola — up close", dur:"1:32", c1:"#A0203F", c2:"#C89B3C"},
+];
+document.getElementById('reelRail').innerHTML = REELS.map(r=>`
+  <div class="reel-card" onclick="playReel('${r.title.replace(/'/g,"")}')">
+    ${sareeSVG(r.c1,r.c2,{big:true})}
+    <div class="reel-scrim"></div>
+    <span class="reel-duration">${r.dur}</span>
+    <div class="reel-play"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg></div>
+    <div class="reel-caption">${r.title}</div>
+  </div>`).join('');
+function playReel(title){ showToast(`▶ "${title}" — full reel coming soon`); }
+
+/* ================= SEARCH ================= */
+const searchBtn=document.getElementById('searchBtn'), searchOverlay=document.getElementById('searchOverlay'), searchInput=document.getElementById('searchInput');
+searchBtn.onclick = ()=>{ searchOverlay.classList.add('open'); searchInput.focus(); };
+searchOverlay.onclick = (e)=>{ if(e.target===searchOverlay) searchOverlay.classList.remove('open'); };
+searchInput.oninput = (e)=>{ searchQuery=e.target.value; visibleCount=9; renderGrid(); };
+function quickSearch(term){ searchQuery=term; searchInput.value=term; visibleCount=9; renderGrid(); searchOverlay.classList.remove('open'); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); }
+
+/* ================= MOBILE NAV ================= */
+document.getElementById('burgerBtn').onclick = ()=>document.getElementById('mobileNav').classList.add('open');
+document.getElementById('mobileNavClose').onclick = ()=>document.getElementById('mobileNav').classList.remove('open');
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.onclick=()=>document.getElementById('mobileNav').classList.remove('open'));
+
+/* ================= WISHLIST ================= */
+function toggleWishlist(id){
+  if(wishlist.has(id)){ wishlist.delete(id); showToast('Removed from wishlist'); }
+  else{ wishlist.add(id); showToast('Added to wishlist'); }
+  document.getElementById('wishlistCount').textContent = wishlist.size;
+  renderGrid();
+  renderWishlistDrawer();
+}
+function renderWishlistDrawer(){
+  const items=[...wishlist].map(id=>PRODUCTS.find(p=>p.id===id));
+  const body=document.getElementById('wishlistBody');
+  if(!items.length){ body.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.6 4c2-.3 3.8.7 6.4 3 2.6-2.3 4.4-3.3 6.4-3 3.6.5 5.2 4.2 3.6 7.7C19.5 16.4 12 21 12 21z"/></svg>Your wishlist is empty.</div>`; return; }
+  body.innerHTML = items.map(p=>`
+    <div class="cart-item">
+      <div class="cart-thumb">${sareeSVG(p.c1,p.c2)}</div>
+      <div class="cart-item-info">
+        <h5>${p.name}</h5>
+        <div class="meta">${p.fabric} · ${p.region}</div>
+        <button class="btn btn-primary" style="padding:8px 16px; font-size:10.5px;" onclick="addToCart(${p.id}); toggleWishlist(${p.id})">Move to Bag</button>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('wishlistBtn').onclick = ()=>{ document.getElementById('wishlistDrawer').classList.add('open'); document.getElementById('overlayDim').classList.add('open'); };
+document.getElementById('wishlistClose').onclick = closeDrawers;
+
+/* ================= CART ================= */
+function addToCart(id, blouse="Unstitched Blouse Piece"){
+  const existing = cart.find(c=>c.id===id && c.blouse===blouse);
+  if(existing) existing.qty++;
+  else cart.push({id, qty:1, blouse});
+  updateCartUI();
+  showToast('Added to bag');
+}
+function changeQty(idx,delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  updateCartUI();
+}
+function removeFromCart(idx){ cart.splice(idx,1); updateCartUI(); }
+function cartTotal(){ return cart.reduce((sum,c)=>{ const p=PRODUCTS.find(pp=>pp.id===c.id); return sum + p.price*c.qty; },0); }
+function updateCartUI(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(!cart.length){
+    body.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4.7 3H2"/><circle cx="9.5" cy="20" r="1"/><circle cx="17.5" cy="20" r="1"/></svg>Your bag is empty.<br><br><a href="#shop" class="btn btn-outline" onclick="closeDrawers()" style="margin-top:6px;">Start Shopping</a></div>`;
+    foot.style.display='none';
+    return;
+  }
+  foot.style.display='block';
+  body.innerHTML = cart.map((c,idx)=>{
+    const p=PRODUCTS.find(pp=>pp.id===c.id);
+    return `<div class="cart-item">
+      <div class="cart-thumb">${sareeSVG(p.c1,p.c2)}</div>
+      <div class="cart-item-info">
+        <h5>${p.name}</h5>
+        <div class="meta">${c.blouse}</div>
+        <div class="qty-control">
+          <button onclick="changeQty(${idx},-1)">−</button><span>${c.qty}</span><button onclick="changeQty(${idx},1)">+</button>
+        </div>
+        <a class="remove-item" onclick="removeFromCart(${idx})">Remove</a>
+      </div>
+      <div class="cart-item-price">₹${(p.price*c.qty).toLocaleString('en-IN')}</div>
+    </div>`;
+  }).join('');
+  const total = cartTotal();
+  document.getElementById('cartSubtotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('shipNote').textContent = total>=2999 ? "🎉 You've unlocked free shipping!" : `Add ₹${(2999-total).toLocaleString('en-IN')} more for free shipping`;
+}
+document.getElementById('cartBtn').onclick = ()=>{ document.getElementById('cartDrawer').classList.add('open'); document.getElementById('overlayDim').classList.add('open'); };
+document.getElementById('cartClose').onclick = closeDrawers;
+document.getElementById('overlayDim').onclick = closeDrawers;
+function closeDrawers(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('wishlistDrawer').classList.remove('open');
+  document.getElementById('checkoutDrawer').classList.remove('open');
+  document.getElementById('overlayDim').classList.remove('open');
+}
+document.getElementById('accountBtn').onclick = ()=>showToast('Sign-in flow coming soon');
+
+/* ================= CHECKOUT ================= */
+document.getElementById('checkoutBtn').onclick = ()=>{
+  if(!cart.length) return;
+  document.getElementById('checkoutTotal').textContent = document.getElementById('cartSubtotal').textContent;
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('checkoutDrawer').classList.add('open');
+};
+document.getElementById('checkoutClose').onclick = closeDrawers;
+document.getElementById('placeOrderBtn').onclick = ()=>{
+  cart=[]; updateCartUI(); closeDrawers();
+  showToast('Order placed! Thank you for shopping with Navya 🌸');
+};
+
+/* ================= QUICK VIEW ================= */
+function openQuickView(id){
+  const p = PRODUCTS.find(pp=>pp.id===id);
+  document.getElementById('qvModal').innerHTML = `
+    <button class="qv-close" onclick="closeQuickView()"><svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button>
+    <div class="qv-media">${sareeSVG(p.c1,p.c2,{big:true})}</div>
+    <div class="qv-info">
+      <div class="region">${p.region}</div>
+      <h2>${p.name}</h2>
+      <div class="qv-rating">${starIcons(p.rating)}<span>${p.rating} · ${p.reviews} reviews</span></div>
+      <div class="qv-price">
+        <span class="now">₹${p.price.toLocaleString('en-IN')}</span>
+        ${p.mrp>p.price?`<span class="was">₹${p.mrp.toLocaleString('en-IN')}</span><span class="off">${Math.round((1-p.price/p.mrp)*100)}% off</span>`:''}
+      </div>
+      <p class="qv-desc">A handwoven ${p.fabric.toLowerCase()} saree from the weaving looms of ${p.region.split(',')[0]}, finished with a zari border and pallu detailing. Pairs beautifully for ${p.occasion.toLowerCase()} occasions.</p>
+      <div class="qv-section-label">Blouse Piece</div>
+      <div class="blouse-opts" id="blouseOpts">
+        <button class="active" data-b="Unstitched Blouse Piece" onclick="selectBlouse(this)">Unstitched</button>
+        <button data-b="Stitched — Size S" onclick="selectBlouse(this)">Stitched S</button>
+        <button data-b="Stitched — Size M" onclick="selectBlouse(this)">Stitched M</button>
+        <button data-b="Stitched — Size L" onclick="selectBlouse(this)">Stitched L</button>
+      </div>
+      <div class="qv-actions">
+        <div class="qty-control" id="qvQty"><button onclick="qvQtyChange(-1)">−</button><span id="qvQtyVal">1</span><button onclick="qvQtyChange(1)">+</button></div>
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="addQuickViewToCart(${p.id})">Add to Bag</button>
+      </div>
+      <ul class="qv-meta-list">
+        <li><span>Fabric</span><span>${p.fabric}</span></li>
+        <li><span>Weaving Cluster</span><span>${p.region}</span></li>
+        <li><span>Occasion</span><span>${p.occasion}</span></li>
+        <li><span>Length</span><span>6.3 metres + 0.8m blouse</span></li>
+        <li><span>Care</span><span>Dry clean recommended</span></li>
+      </ul>
+    </div>`;
+  document.getElementById('qvOverlay').classList.add('open');
+}
+let qvQty=1, qvBlouse="Unstitched Blouse Piece";
+function qvQtyChange(d){ qvQty=Math.max(1,qvQty+d); document.getElementById('qvQtyVal').textContent=qvQty; }
+function selectBlouse(btn){
+  document.querySelectorAll('#blouseOpts button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); qvBlouse=btn.dataset.b;
+}
+function addQuickViewToCart(id){
+  for(let i=0;i<qvQty;i++) addToCart(id, qvBlouse);
+  closeQuickView();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlayDim').classList.add('open');
+}
+function closeQuickView(){ document.getElementById('qvOverlay').classList.remove('open'); qvQty=1; qvBlouse="Unstitched Blouse Piece"; }
+document.getElementById('qvOverlay').onclick=(e)=>{ if(e.target.id==='qvOverlay') closeQuickView(); };
+
+/* ================= TESTIMONIALS ================= */
+const TESTIMONIALS = [
+  {name:"Ananya R.", city:"Bengaluru", text:"The Kanjivaram I ordered for my sister's wedding was even richer in person. You can feel the handwork in the border.", rating:5, color:"#C81E5C"},
+  {name:"Meera K.", city:"Pune", text:"Loved the cotton handloom for everyday office wear — breathable, and the mustard colour hasn't faded after four washes.", rating:5, color:"#0B6E63"},
+  {name:"Priya S.", city:"Delhi", text:"Quick delivery, beautiful packaging, and the blouse stitching option saved me a trip to the tailor.", rating:4, color:"#4A1942"},
+];
+document.getElementById('testiGrid').innerHTML = TESTIMONIALS.map(t=>`
+  <div class="testi-card reveal">
+    <div class="testi-stars">${starIcons(t.rating)}</div>
+    <p>"${t.text}"</p>
+    <div class="testi-who">
+      <div class="testi-avatar" style="background:${t.color}">${t.name[0]}</div>
+      <div><strong>${t.name}</strong><span>${t.city}</span></div>
+    </div>
+  </div>`).join('');
+
+/* ================= NEWSLETTER ================= */
+document.getElementById('newsletterForm').onsubmit = (e)=>{ e.preventDefault(); showToast('Welcome to the Navya circle — check your inbox!'); e.target.reset(); };
+
+/* ================= TOAST ================= */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* ================= SCROLL REVEAL ================= */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+.promo-banner {
+  position: relative;
+  width: 100%;
+  padding: 3rem 2rem;
+  background-image: url('https://images.unsplash.com/photo-1583391733959-f58302025f12?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+}
+
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27, 6, 12, 0.85) 0%, rgba(200, 30, 92, 0.6) 100%);
+  z-index: 1;
+}
+
+.promo-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.promo-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.promo-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 1rem 0;
+  max-width: 600px;
+}
+
+.promo-btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .promo-title {
+    font-size: 2.2rem;
+  }
+  .promo-subtitle {
+    font-size: 1rem;
+  }
+  .promo-banner {
+    padding: 2.5rem 1.5rem;
+    background-attachment: scroll;
+  }
+}

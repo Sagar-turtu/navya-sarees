@@ -1,0 +1,237 @@
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 5000;
+  animation: fadeInSearch 0.3s ease;
+}
+
+@keyframes fadeInSearch {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.search-modal {
+  position: fixed;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  background: white;
+  border-radius: 8px;
+  z-index: 5001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+  border-top: 3px solid var(--gold);
+  animation: slideDownSearch 0.3s ease;
+}
+
+@keyframes slideDownSearch {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--gray-50);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--gray-200);
+  transition: all 0.2s;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--gold);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(201,169,108,0.1);
+}
+
+.search-input-wrapper svg {
+  color: var(--gray-400);
+  flex-shrink: 0;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  color: var(--gray-800);
+}
+
+.search-input-wrapper input::placeholder {
+  color: var(--gray-400);
+}
+
+.search-clear {
+  color: var(--gray-400);
+  padding: 4px;
+  transition: all 0.2s;
+}
+
+.search-clear:hover {
+  color: var(--red);
+}
+
+.search-close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--gray-500);
+  transition: all 0.2s;
+}
+
+.search-close:hover {
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.search-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.search-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+  color: var(--gray-400);
+}
+
+.search-no-results p {
+  font-size: 1rem;
+}
+
+.search-results-header {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-count-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  background: var(--gold);
+  padding: 0.2rem 0.6rem;
+  border-radius: 50px;
+}
+
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.search-result-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+  animation: fadeIn 0.4s ease forwards;
+  opacity: 0;
+}
+
+.search-result-item:hover {
+  background: var(--cream);
+  transform: translateX(4px);
+}
+
+.search-result-img {
+  width: 70px;
+  height: 90px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.search-result-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-result-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.search-result-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.search-result-price {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.srp-current {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.srp-original {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  text-decoration: line-through;
+}
+
+.search-result-badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+  .search-modal {
+    top: 0;
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .search-results-grid {
+    grid-template-columns: 1fr;
+  }
+}

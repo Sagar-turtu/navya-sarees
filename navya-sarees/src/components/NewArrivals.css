@@ -1,0 +1,122 @@
+.new-arrivals {
+  padding: 3.5rem 0;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.new-arrivals::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, var(--gold-light), var(--gold), 
+    var(--saffron), var(--gold), var(--gold-light), transparent
+  );
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid rgba(201,169,108,0.2);
+  border-radius: 50px;
+}
+
+.section-tag::before,
+.section-tag::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--saffron);
+  border-radius: 50%;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--gray-900);
+  line-height: 1.2;
+}
+
+.section-view-all:hover .section-title,
+.section-header:hover .section-title {
+  background: linear-gradient(135deg, var(--gray-900), var(--gold-dark), var(--gray-900));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--gray-500);
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.8;
+  position: relative;
+}
+
+.section-subtitle::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--saffron));
+  margin: 1rem auto 0;
+  border-radius: 1px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .new-arrivals {
+    padding: 2.5rem 0;
+  }
+  .product-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+  .product-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .product-grid > div {
+    flex: 0 0 45%;
+    scroll-snap-align: start;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-grid > div {
+    flex: 0 0 60%;
+  }
+}

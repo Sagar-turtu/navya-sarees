@@ -1,0 +1,24 @@
+.golden-rain-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.golden-drop {
+  position: absolute;
+  top: -30px;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold-light), transparent);
+  animation: goldenRain var(--duration, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  border-radius: 1px;
+}
+
+@keyframes goldenRain {
+  0% { transform: translateY(-30px) rotate(0deg) scaleX(1); opacity: 0; }
+  10% { opacity: var(--opacity, 0.15); }
+  90% { opacity: var(--opacity, 0.1); }
+  100% { transform: translateY(calc(100vh + 30px)) rotate(360deg) scaleX(0.5); opacity: 0; }
+}
